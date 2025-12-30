@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Petualangan Abjad di Laut</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(#1e90ff, #00c6ff);
+      text-align: center;
+      color: white;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    h1 {
+      margin-top: 20px;
+      font-size: 26px;
+    }
+
+    .laut {
+      margin-top: 40px;
+    }
+
+    .huruf {
+      font-size: 140px;
+      font-weight: bold;
+      cursor: pointer;
+      animation: mengambang 2s infinite ease-in-out;
+    }
+
+    @keyframes mengambang {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+      100% { transform: translateY(0); }
+    }
+
+    .ikan {
+      font-size: 80px;
+      margin-top: 20px;
+      animation: berenang 3s infinite;
+    }
+
+    @keyframes berenang {
+      0% { transform: translateX(-30px); }
+      50% { transform: translateX(30px); }
+      100% { transform: translateX(-30px); }
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      background: #ffeb3b;
+      cursor: pointer;
+    }
+
+    button:active {
+      background: #ffd600;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🌊 Petualangan Abjad di Laut 🐠</h1>
+<p>Sentuh layar untuk mulai 🎵</p>
+
+<div class="laut">
+  <div class="huruf" onclick="playHuruf()">A</div>
+  <div class="ikan">🐠</div>
+  <button onclick="nextHuruf()">Huruf Berikutnya</button>
+</div>
+
+<!-- AUDIO -->
+<audio id="musik" src="audio/backsound.mp3" loop></audio>
+<audio id="hurufSound" src="audio/a.mp3"></audio>
+<audio id="benarSound" src="audio/benar.mp3"></audio>
+
+<script>
+  const dataHuruf = [
+    { huruf: "A", suara: "audio/a.mp3" },
+    { huruf: "B", suara: "audio/b.mp3" }
+  ];
+
+  let index = 0;
+
+  const hurufEl = document.querySelector(".huruf");
+  const musik = document.getElementById("musik");
+  const hurufSound = document.getElementById("hurufSound");
+  const benarSound = document.getElementById("benarSound");
+
+  musik.volume = 0.3;
+
+  // Musik mulai setelah sentuh layar
+  document.body.addEventListener("click", function () {
+    musik.play();
+  }, { once: true });
+
+  function playHuruf() {
+    hurufSound.play();
+    benarSound.play();
+  }
+
+  function nextHuruf() {
+    index++;
+    if (index >= dataHuruf.length) {
+      index = 0;
+    }
+
+    hurufEl.textContent = dataHuruf[index].huruf;
+    hurufSound.src = dataHuruf[index].suara;
+    hurufSound.play();
+  }
+</script>
+
+</body>
+</html>
